@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msalah3003-blip.github.io/mokhtar-uloom/sitemap.xml
