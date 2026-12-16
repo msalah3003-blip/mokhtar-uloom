@@ -173,7 +173,6 @@
     return out;
   }
 
-  // A lesson number like ٣-٢ is two Arabic-Indic digits around a neutral hyphen; in RTL
   // text the bidi algorithm can flip them and print ٢-٣. bdi with dir=ltr pins the order.
   // A lesson number like ٣-٢ is two Arabic-Indic digits around a neutral hyphen, and in
   // right-to-left text the two can print in the opposite order from how they are stored.
@@ -186,9 +185,6 @@
       return 'الدرس ' + ORD[m[0]] + ' من الفصل ' + ORD[m[1]];
     }
     return String(n || '');
-  }
-  function numSpan(n) {
-    return '<bdi dir="ltr">' + esc(n) + '</bdi>';
   }
   function renderKey(lesson, opts, items, seed) {
     var out = '<article class="sheet sheet-key" data-testid="key-sheet" data-type="key">';
