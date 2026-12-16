@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="description" content="ورقة عمل جاهزة للطباعة عن درس الكائنات الحية الصحراوية من كتاب العلوم للصف الرابع الابتدائي، بمفتاح إجابة ورقم صفحة الكتاب.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>٥-١ الكائنات الحية الصحراوية — ورقة عمل ومفتاح إجابة | مختبر العلوم</title>
+<title>الدرس ٥ من الفصل الأول — الكائنات الحية الصحراوية — ورقة عمل ومفتاح إجابة | مختبر العلوم</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/style.css?v=f7b818ff59">
+<link rel="stylesheet" href="assets/style.css?v=b8ed94c2c6">
 </head>
 <body data-lesson="g4-t1-l5">
 
@@ -78,9 +78,9 @@
 
 </main>
 
-<script src="assets/content.js?v=f7b818ff59"></script>
-<script src="assets/qrcode.js?v=f7b818ff59"></script>
-<script src="assets/app.js?v=f7b818ff59"></script>
+<script src="assets/content.js?v=b8ed94c2c6"></script>
+<script src="assets/qrcode.js?v=b8ed94c2c6"></script>
+<script src="assets/app.js?v=b8ed94c2c6"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -88,11 +88,11 @@
   var lesson = U.lesson(lessonId) || U.lesson('g4-t1-l1');
   if (!lesson) { document.getElementById('print-root').textContent = 'الدرس مش موجود.'; return; }
 
-  document.title = lesson.title + ' — مختبر العلوم';
-  document.getElementById('crumb').textContent = 'الصف ' + lesson.grade + ' · الترم ' + lesson.term + ' · ' + lesson.chapter;
   var ORD={'١':'الأول','٢':'الثاني','٣':'الثالث','٤':'الرابع','٥':'الخامس','٦':'السادس','٧':'السابع','٨':'الثامن','٩':'التاسع'};
-  function numWords(n){var m=String(n||'').split('-');return (m.length===2&&ORD[m[0]]&&ORD[m[1]])?('الدرس '+ORD[m[0]]+' من الفصل '+ORD[m[1]]):String(n||'');}
-  document.getElementById('lesson-title').innerHTML = numWords(lesson.num) + ' — ' + lesson.title.replace(/[<>&]/g, '');
+  function numLabel(n){var m=String(n||'').split('-');return (m.length===2&&ORD[m[1]])?('الدرس '+m[0]+' من الفصل '+ORD[m[1]]):String(n||'');}
+  document.title = numLabel(lesson.num) + ' — ' + lesson.title + ' — مختبر العلوم';
+  document.getElementById('crumb').textContent = 'الصف ' + lesson.grade + ' · الترم ' + lesson.term + ' · ' + lesson.chapter;
+  document.getElementById('lesson-title').innerHTML = numLabel(lesson.num) + ' — ' + lesson.title.replace(/[<>&]/g, '');
   document.getElementById('lesson-source').innerHTML =
     'المصدر: ' + CONTENT.meta.book + ' · صفحة ' + lesson.bookPages.join('، ') +
     ' · <a href="' + CONTENT.meta.url + '" target="_blank" rel="noopener">الكتاب نفسه (PDF)</a>';
