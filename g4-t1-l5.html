@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>٥-١ الكائنات الحية الصحراوية — ورقة عمل ومفتاح إجابة | مختبر العلوم</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/style.css?v=4a6b0ead1d">
+<link rel="stylesheet" href="assets/style.css?v=218d98ac62">
 </head>
 <body data-lesson="g4-t1-l5">
 
@@ -78,9 +78,9 @@
 
 </main>
 
-<script src="assets/content.js?v=4a6b0ead1d"></script>
-<script src="assets/qrcode.js?v=4a6b0ead1d"></script>
-<script src="assets/app.js?v=4a6b0ead1d"></script>
+<script src="assets/content.js?v=218d98ac62"></script>
+<script src="assets/qrcode.js?v=218d98ac62"></script>
+<script src="assets/app.js?v=218d98ac62"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -90,7 +90,7 @@
 
   document.title = lesson.title + ' — مختبر العلوم';
   document.getElementById('crumb').textContent = 'الصف ' + lesson.grade + ' · الترم ' + lesson.term + ' · ' + lesson.chapter;
-  document.getElementById('lesson-title').textContent = lesson.num + ' — ' + lesson.title;
+  document.getElementById('lesson-title').innerHTML = '<bdi dir="ltr">' + lesson.num + '</bdi>' + ' — ' + lesson.title.replace(/[<>&]/g, '');
   document.getElementById('lesson-source').innerHTML =
     'المصدر: ' + CONTENT.meta.book + ' · صفحة ' + lesson.bookPages.join('، ') +
     ' · <a href="' + CONTENT.meta.url + '" target="_blank" rel="noopener">الكتاب نفسه (PDF)</a>';
