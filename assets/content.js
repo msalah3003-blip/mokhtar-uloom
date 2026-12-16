@@ -18,7 +18,7 @@ window.CONTENT = {
     book: 'العلوم — الصف الرابع الابتدائي — الفصل الدراسي الأول 2026/2027',
     publisher: 'وزارة التربية والتعليم والتعليم الفني، جمهورية مصر العربية',
     url: 'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf',
-    contentVersion: '2026.12.16-3'
+    contentVersion: '2026.12.16-4'
   },
 
   lessons: [
@@ -514,7 +514,7 @@ window.CONTENT = {
       num: '١-٣',
       title: 'زراعة البذور',
       bookPages: [37], pdfPages: [38],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'تبدأ معظم النباتات نموها من البذور.', page: 37 },
@@ -573,7 +573,7 @@ window.CONTENT = {
       num: '٢-٣',
       title: 'بعد الإنبات',
       bookPages: [39], pdfPages: [40],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'بعد زراعة البذور والانتظار لفترة تنبت البذور وتظهر نبتة صغيرة.', page: 39 },
@@ -628,7 +628,7 @@ window.CONTENT = {
       num: '٣-٣',
       title: 'الأزهار والثمار',
       bookPages: [43], pdfPages: [44],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'عندما يكتمل نمو النبات يُكوّن براعم، ثم تتفتح لتصبح أزهارًا، وبعد ذلك تُنتج ثمارًا.', page: 43 },
