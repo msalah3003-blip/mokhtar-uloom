@@ -86,7 +86,7 @@ window.CONTENT = {
     {
       id: 'g4-t1-l2', grade: 4, term: 1,
       chapter: 'الفصل الأول: الطبيعة من حولنا',
-      num: '١-٢',
+      num: '٢-١',
       title: 'كيف نلاحظ؟',
       bookPages: [9], pdfPages: [10],
       status: 'live',
@@ -144,7 +144,7 @@ window.CONTENT = {
     {
       id: 'g4-t1-l3', grade: 4, term: 1,
       chapter: 'الفصل الأول: الطبيعة من حولنا',
-      num: '١-٣',
+      num: '٣-١',
       title: 'ألوان وأشكال الكائنات الحية',
       bookPages: [13], pdfPages: [14],
       status: 'live',
@@ -200,7 +200,7 @@ window.CONTENT = {
     {
       id: 'g4-t1-l4', grade: 4, term: 1,
       chapter: 'الفصل الأول: الطبيعة من حولنا',
-      num: '١-٤',
+      num: '٤-١',
       title: 'أماكن مختلفة، كائنات حية مختلفة',
       bookPages: [17], pdfPages: [18],
       status: 'live',
@@ -262,7 +262,7 @@ window.CONTENT = {
     {
       id: 'g4-t1-l5', grade: 4, term: 1,
       chapter: 'الفصل الأول: الطبيعة من حولنا',
-      num: '١-٥',
+      num: '٥-١',
       title: 'الكائنات الحية الصحراوية',
       bookPages: [21], pdfPages: [22],
       status: 'live',
@@ -324,10 +324,10 @@ window.CONTENT = {
     {
       id: 'g4-t1-l6', grade: 4, term: 1,
       chapter: 'الفصل الثاني: كيف تنمو الحشرات؟',
-      num: '٢-١',
+      num: '١-٢',
       title: 'البيض واليرقات',
       bookPages: [27], pdfPages: [28],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'تبدأ حياة العديد من الحشرات من البيض.', page: 27 },
