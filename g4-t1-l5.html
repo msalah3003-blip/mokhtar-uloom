@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="ورقة عمل جاهزة للطباعة عن درس الكائنات الحية الصحراوية من كتاب العلوم للصف الرابع الابتدائي، بمفتاح إجابة ورقم صفحة الكتاب.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١-٥ الكائنات الحية الصحراوية — ورقة عمل ومفتاح إجابة | مختبر العلوم</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-lesson="g4-t1-l5">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">مختبر العلوم<span>.</span></a>
+  <nav><a href="index.html">الدروس</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a></nav>
+</div></header>
+
+<main class="wrap" id="ui">
+
+  <section class="hero">
+    <p class="eyebrow" id="crumb">الصف الرابع · الترم الأول</p>
+    <h1 id="lesson-title">…</h1>
+    <p class="small" id="lesson-source"></p>
+  </section>
+
+  <div id="banner"></div>
+
+  <div class="ask">
+    <p>الموقع مجاني بالكامل ومش محتاج اشتراك. لو حابب تعرف لما ينزل درس جديد، اشترك في القناة.</p>
+    <a class="btn" data-testid="btn-subscribe-top" href="https://www.youtube.com/@behaviorlab_ar?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+  </div>
+
+  <div class="panel">
+    <div class="field">
+      <label>نوع الورقة</label>
+      <div class="seg" id="seg-type">
+        <button type="button" data-t="ws" data-testid="btn-type-ws" aria-pressed="true">ورقة عمل</button>
+        <button type="button" data-t="fold" data-testid="btn-type-fold" aria-pressed="false">مطوية</button>
+        <button type="button" data-t="poster" data-testid="btn-type-poster" aria-pressed="false">بوستر</button>
+      </div>
+    </div>
+
+    <div class="field" id="field-count">
+      <label for="sel-count">عدد الأسئلة</label>
+      <select id="sel-count" data-testid="sel-count">
+        <option value="6">6</option>
+        <option value="8" selected>8</option>
+      </select>
+    </div>
+
+    <div class="field" id="field-level">
+      <label for="sel-level">المستوى</label>
+      <select id="sel-level" data-testid="sel-level">
+        <option value="1">تأسيسي</option>
+        <option value="2" selected>متوسط</option>
+        <option value="3">تحدٍّ</option>
+      </select>
+    </div>
+
+    <div class="check"><input type="checkbox" id="chk-header" data-testid="chk-header" checked><label for="chk-header">ترويسة (المدرسة والاسم والصف والتاريخ)</label></div>
+    <div class="check"><input type="checkbox" id="chk-key" data-testid="chk-key" checked><label for="chk-key">إظهار مفتاح الإجابة في صفحة تانية</label></div>
+
+    <p class="small" id="pool-note" data-testid="pool-note" style="display:none"></p>
+
+    <div class="btnrow">
+      <button class="btn" id="btn-print" data-testid="btn-print">اطبع الورقة</button>
+      <button class="btn ghost" id="btn-new" data-testid="btn-new">ورقة جديدة</button>
+      <a class="btn ghost" href="index.html">دروس تانية</a>
+    </div>
+  </div>
+
+  <div class="preview-wrap"><div id="print-root" class="preview" data-testid="print-root"></div></div>
+
+  <div class="ask ask-end">
+    <p>الموقع مجاني بالكامل ومش محتاج اشتراك. لو حابب تعرف لما ينزل درس جديد، اشترك في القناة.</p>
+    <a class="btn" data-testid="btn-subscribe-bottom" href="https://www.youtube.com/@behaviorlab_ar?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+  </div>
+
+</main>
+
+<script src="assets/content.js"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var lessonId = params.get('l') || document.body.getAttribute('data-lesson') || 'g4-t1-l1';
+  var lesson = U.lesson(lessonId) || U.lesson('g4-t1-l1');
+  if (!lesson) { document.getElementById('print-root').textContent = 'الدرس مش موجود.'; return; }
+
+  document.title = lesson.title + ' — مختبر العلوم';
+  document.getElementById('crumb').textContent = 'الصف ' + lesson.grade + ' · الترم ' + lesson.term + ' · ' + lesson.chapter;
+  document.getElementById('lesson-title').textContent = lesson.num + ' — ' + lesson.title;
+  document.getElementById('lesson-source').innerHTML =
+    'المصدر: ' + CONTENT.meta.book + ' · صفحة ' + lesson.bookPages.join('، ') +
+    ' · <a href="' + CONTENT.meta.url + '" target="_blank" rel="noopener">الكتاب نفسه (PDF)</a>';
+
+  var state = U.readState({ lesson: lesson.id, type: 'ws', n: 8, level: 2, seed: Math.floor(1000 + Math.random() * 8999), header: true, key: true });
+  state.lesson = lesson.id;
+
+  var report = U.validate(CONTENT);
+  var banner = document.getElementById('banner');
+  var msgs = [];
+  if (!report.ok) {
+    msgs.push('<div class="banner"><b>المولّد مقفول:</b> فيه مشكلة في بيانات الدرس.<br>' + report.errors.slice(0, 6).map(function (e) { return '• ' + e; }).join('<br>') + '</div>');
+  }
+  if (lesson.status !== 'live') {
+    msgs.push('<div class="banner"><b>الدرس ده لسه بيتُراجع.</b> الأوراق هنا بتتولد للمراجعة بس: كل ورقة بتتقارن بصفحة ' + lesson.bookPages.join('، ') + ' من كتاب الوزارة قبل ما الدرس يتفتح للتلاميذ.</div>');
+  }
+  banner.innerHTML = msgs.join('');
+
+  var root = document.getElementById('print-root');
+  var printBtn = document.getElementById('btn-print');
+  if (!report.ok) printBtn.disabled = true;
+
+  function draw() {
+    root.innerHTML = U.render(state);
+    U.writeState(state);
+    fit();
+    var t = U.TYPES[state.type];
+    document.querySelectorAll('#seg-type button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-t') === state.type ? 'true' : 'false');
+    });
+    document.getElementById('sel-count').value = String(state.n);
+    document.getElementById('sel-level').value = String(state.level);
+    document.getElementById('chk-header').checked = state.header;
+    document.getElementById('chk-key').checked = state.key;
+    document.getElementById('field-count').style.display = state.type === 'poster' ? 'none' : '';
+    document.getElementById('field-level').style.display = state.type === 'poster' ? 'none' : '';
+    document.getElementById('chk-key').parentElement.style.display = state.type === 'poster' ? 'none' : '';
+    printBtn.textContent = 'اطبع الورقة';
+    var poolSize = lesson.items.filter(function (it) { return it.level <= state.level; }).length;
+    var note = document.getElementById('pool-note');
+    if (state.type !== 'poster' && poolSize < state.n) {
+      note.style.display = '';
+      note.textContent = 'المستوى اللي اخترته فيه ' + poolSize + ' سؤال متحقق منهم في الدرس ده، فطلعوا كلهم بدل ' + state.n + '. زوّد المستوى لو عايز أسئلة أكتر.';
+    } else { note.style.display = 'none'; }
+  }
+
+  function fit() {
+    var wrap = root.parentElement;
+    var sheet = root.querySelector('.sheet');
+    if (!sheet) return;
+    var avail = wrap.clientWidth - 4;
+    var z = Math.min(1, avail / sheet.offsetWidth);
+    root.style.zoom = z;
+    wrap.style.height = (root.scrollHeight * z + 10) + 'px';
+  }
+
+  document.querySelectorAll('#seg-type button').forEach(function (b) {
+    b.addEventListener('click', function () { state.type = b.getAttribute('data-t'); draw(); });
+  });
+  document.getElementById('sel-count').addEventListener('change', function (e) { state.n = Number(e.target.value); draw(); });
+  document.getElementById('sel-level').addEventListener('change', function (e) { state.level = Number(e.target.value); draw(); });
+  document.getElementById('chk-header').addEventListener('change', function (e) { state.header = e.target.checked; draw(); });
+  document.getElementById('chk-key').addEventListener('change', function (e) { state.key = e.target.checked; draw(); });
+  document.getElementById('btn-new').addEventListener('click', function () {
+    state.seed = Math.floor(1000 + Math.random() * 8999); draw();
+  });
+  printBtn.addEventListener('click', function () { window.print(); });
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function () { root.style.zoom = 1; });
+  window.addEventListener('afterprint', fit);
+
+  draw();
+})();
+</script>
+</body>
+</html>
