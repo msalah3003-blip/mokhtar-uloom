@@ -181,7 +181,10 @@
     items.forEach(function (item, i) {
       var it = item.ref;
       var ans = it.type === 'tf' ? it.options[it.answer] : item.options[item.answer];
-      out += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(ans) + '</b></td><td>' + esc(it.knows) + '</td><td>' + it.page + '</td></tr>';
+      // The question column prints the item's own stem, straight from the item, so the key
+      // can never drift from what the pupil saw. A true/false stem that states the false
+      // case is printed as it is, with the answer column carrying the verdict.
+      out += '<tr><td>' + (i + 1) + '. ' + esc(it.stem) + '</td><td><b>' + esc(ans) + '</b></td><td>' + esc(it.knows) + '</td><td>' + it.page + '</td></tr>';
     });
     out += '</tbody></table>';
     out += foot(lesson, 'ws', opts, seed);
