@@ -1,0 +1,166 @@
+/* مختبر العلوم — screen UI + print sheets. Black on white for print: nothing here
+   relies on colour to be read, and every printed rule is at least 1.5px so it survives
+   a school photocopier. */
+:root{
+  --paper:#f6f2ea;
+  --card:#fffdf8;
+  --ink:#15120f;
+  --soft:#4c443c;
+  --muted:#7b7268;
+  --line:#e3dacd;
+  --accent:#1f5f5b;
+  --alert:#8d2b1f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:17px;line-height:1.8;
+}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--ink)}
+h1,h2,h3{line-height:1.35;margin:0 0 .4em;font-weight:800;letter-spacing:-.2px}
+h1{font-size:clamp(26px,6.6vw,38px)}
+h2{font-size:clamp(20px,5vw,26px)}
+h3{font-size:18px}
+p{margin:0 0 1em}
+.small{font-size:14.5px;color:var(--muted);line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.narrow{max-width:720px}
+
+/* top bar */
+.top{padding:16px 0 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;border:0}
+.brand span{color:var(--accent)}
+.top nav{display:flex;gap:16px;font-size:15px}
+.top nav a{border:0;color:var(--soft)}
+
+/* hero */
+.hero{padding:22px 0 4px}
+.eyebrow{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.lede{font-size:clamp(16px,4.2vw,18.5px);color:var(--soft)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;
+  border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;
+  font:inherit;font-weight:700;font-size:16.5px;cursor:pointer;
+}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(21,18,15,.06)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:42px;padding:0 14px;font-size:15px;border-radius:10px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+
+/* ask */
+.ask{margin:20px 0;padding:14px 16px;border:1.5px dashed var(--line);border-radius:14px;background:#fffdf6;
+  display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ask p{margin:0;font-size:15px;color:var(--soft);max-width:46ch;line-height:1.6}
+.ask .btn{background:var(--accent);border-color:var(--accent)}
+.ask .btn:hover{background:#194f4b}
+
+/* cards */
+.cards{display:grid;gap:14px;margin:22px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card:hover{border-color:#d2c5b2}
+.card .n{font-size:13px;color:var(--accent);font-weight:700}
+.card h3{margin:6px 0 4px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .meta{font-size:13.5px;color:var(--muted);margin-top:8px}
+.card.off{opacity:.72;background:#f1ece2}
+.card.off .n{color:var(--muted)}
+
+/* lesson list */
+.lessons{list-style:none;padding:0;margin:18px 0}
+.lessons li{border-bottom:1.5px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.lessons .t{font-weight:700}
+.lessons .m{font-size:14px;color:var(--muted)}
+.chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.chip.review{border-color:var(--alert);color:var(--alert)}
+
+/* banner */
+.banner{border:2px solid var(--alert);border-radius:12px;padding:12px 14px;margin:16px 0;background:#fdf3f1;color:#5c1d15;font-size:15px}
+.banner b{color:var(--alert)}
+
+/* controls */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.field{margin-bottom:14px}
+.field > label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--soft)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{
+  min-height:46px;padding:0 16px;border-radius:11px;border:1.5px solid var(--line);background:#fff;
+  font:inherit;font-size:15.5px;cursor:pointer;color:var(--ink)
+}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}
+select{min-height:46px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15.5px}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);margin:8px 0}
+.check input{width:20px;height:20px}
+
+/* preview */
+.preview-wrap{margin:18px 0 40px;overflow:hidden}
+.preview{transform-origin:top right}
+
+/* ------------------------- the sheet ------------------------- */
+.sheet{
+  background:#fff;color:#000;width:210mm;min-height:277mm;padding:12mm 12mm 10mm;
+  margin:0 auto 18px;border:1px solid #cfc7ba;box-shadow:0 10px 30px rgba(0,0,0,.08);
+  font-size:13pt;line-height:1.65;page-break-after:always;position:relative;
+  display:flex;flex-direction:column;
+}
+.sheet:last-child{page-break-after:auto}
+.sh-meta{display:flex;flex-wrap:wrap;gap:2mm 8mm;font-size:10pt;border-bottom:2px solid #000;padding-bottom:2mm;margin-bottom:3mm}
+.sh-title{border-bottom:2px solid #000;padding-bottom:2mm;margin-bottom:2mm}
+.sh-type{display:inline-block;font-size:10.5pt;font-weight:700;border:1.5px solid #000;border-radius:2mm;padding:1mm 3mm;margin-bottom:2mm}
+.sh-title h1{font-size:18pt;margin:0 0 1mm;font-weight:800;line-height:1.2}
+.sh-sub{font-size:9.5pt}
+.sh-instr{font-size:11pt;font-weight:700;margin:0 0 2mm}
+.sh-items{list-style:none;padding:0;margin:0}
+.sh-item{border-bottom:1.5px solid #000;padding:2mm 0;page-break-inside:avoid}
+.sh-item:last-child{border-bottom:0}
+.sh-stem{font-size:13.5pt;font-weight:700;margin-bottom:1.5mm;line-height:1.45}
+.sh-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 6mm;font-size:12pt;line-height:1.45}
+.sh-opt{display:flex;align-items:flex-start;gap:3mm}
+.sh-box{display:inline-block;width:4.5mm;height:4.5mm;border:1.5px solid #000;flex:0 0 auto;margin-top:1mm}
+.sh-tf{display:flex;gap:10mm;font-size:13pt;align-items:center}
+.sh-foot{margin-top:3mm;border-top:2px solid #000;padding-top:3mm;
+  display:flex;justify-content:space-between;gap:6mm;align-items:flex-end;font-size:8.5pt;line-height:1.45}
+.sh-qr{text-align:center}
+.sh-qr .qr{width:20mm;height:20mm;display:block}
+.sh-qr span{display:block;font-size:8pt;margin-top:1mm}
+.sh-foot-txt{max-width:120mm}
+
+/* key */
+.sh-keytable{width:100%;border-collapse:collapse;font-size:11pt}
+.sh-keytable th,.sh-keytable td{border:1.5px solid #000;padding:2mm 2.5mm;text-align:right;vertical-align:top}
+.sh-keytable th{font-size:10.5pt;background:#fff}
+
+/* foldable */
+.sh-flaps{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid #000}
+.sh-flap{border:1.5px solid #000;padding:3mm;min-height:56mm;display:flex;flex-direction:column;justify-content:space-between}
+.sh-flap-q{font-size:12.5pt;font-weight:700;line-height:1.45}
+.sh-flap-o{font-size:11.5pt;margin-top:1.5mm}
+.sh-foldline{border-top:2px dashed #000;margin:2mm 0 1.5mm;font-size:8pt;text-align:center;padding-top:.5mm}
+.sh-flap-a{font-size:10.5pt}
+
+/* poster */
+.sheet-poster .sh-poster-head{border-bottom:3px solid #000;padding-bottom:4mm;margin-bottom:6mm}
+.sheet-poster h1{font-size:30pt;margin:2mm 0 1mm}
+.sh-facts{list-style:none;padding:0;margin:0 0 8mm}
+.sh-facts li{font-size:16pt;line-height:1.6;border-bottom:1.5px solid #000;padding:4mm 0 4mm 0;display:flex;gap:4mm}
+.sh-facts li::before{content:"■";font-size:11pt;line-height:1.9}
+.sh-poster-q{font-size:15pt;border:2px solid #000;padding:4mm;line-height:1.6}
+
+/* ------------------------- print ------------------------- */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  .top, footer, .ask, .panel, .hero, #banner { display:none !important }
+  #ui > *:not(.preview-wrap){ display:none !important }
+  .preview-wrap{ margin:0;padding:0;height:auto !important;overflow:visible }
+  .preview{ zoom:1 !important; transform:none !important }
+  .sheet{width:auto;min-height:0;margin:0;border:0;box-shadow:none;padding:10mm}
+  .sh-foot{margin-top:auto}
+}
