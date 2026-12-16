@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر العلوم — أوراق عمل ومطويات علوم للصف الرابع</title>
+<meta name="description" content="ورقة عمل جديدة كل مرة بمفتاح إجابة، ومطوية، وبوستر، لدروس العلوم من كتاب الوزارة المصري — تطبعها في ثواني، ">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">مختبر العلوم<span>.</span></a>
+  <nav><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a></nav>
+</div></header>
+
+<main class="wrap">
+
+  <section class="hero narrow">
+    <p class="eyebrow">الصف الرابع الابتدائي · الترم الأول · كتاب الوزارة 2026/2027</p>
+    <h1>ورقة عمل جديدة كل مرة، بمفتاح إجابة جاهز للطباعة.</h1>
+    <p class="lede">اختار الدرس، اختار نوع الورقة، واطبع. الأسئلة بتتولّد جديدة في كل مرة بنفس المستوى، وكل ورقة معاها مفتاح إجابة ورقم صفحة الكتاب اللي الحقيقة جاية منه. مجاني بالكامل، من غير تسجيل، وكل حاجة بتتم في متصفحك.</p>
+    <div class="btnrow">
+      <a class="btn" href="lesson.html?l=g4-t1-l1" data-testid="btn-open-lesson">افتح أول درس</a>
+      <a class="btn ghost" href="#lessons">دروس الترم</a>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p>الموقع مجاني بالكامل. لو أفادك، ساعدنا نوصل لغيرك بالاشتراك في اكتشف العالم.</p>
+    <a class="btn" data-testid="btn-subscribe-top" href="https://www.youtube.com/@behaviorlab_ar?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+  </div>
+
+  <section class="panel" id="sample-card">
+    <h2>نموذج حقيقي، مش صورة</h2>
+    <p class="small">ده ورقة عمل بتتولد دلوقتي من مولّد الموقع نفسه، بنفس اللي هتشوفه لما تطبع.</p>
+    <div class="preview-wrap" style="height:300px"><div id="sample" class="preview"></div></div>
+    <div class="btnrow"><a class="btn sm ghost" href="lesson.html?l=g4-t1-l1">اعمل واحدة لدرسك</a></div>
+  </section>
+
+  <section id="lessons">
+    <h2>دروس الترم الأول</h2>
+    <p class="small">كل درس بيتراجع قبل ما يتفتح: الأوراق بتتقارن بصفحة الكتاب اللي كل حقيقة جاية منها. اللي مكتوب جنبه «تحت المراجعة» بيشتغل للمراجعة بس، ومش بيتنشر للتلاميذ.</p>
+    <ul class="lessons" id="lesson-list"></ul>
+  </section>
+
+  <hr style="border:0;border-top:1.5px solid var(--line);margin:26px 0">
+
+  <section class="narrow">
+    <h2>إيه اللي بيميّز الورقة</h2>
+    <ul>
+      <li><b>مفتاح إجابة في صفحة تانية</b> — تطبع كل الصفحات تبقى نسخة المعلم، وتطبع صفحة واحدة تبقى نسخة التلميذ.</li>
+      <li><b>أسئلة جديدة كل مرة</b> — كل طالب في الفصل بياخد ورقة مختلفة بنفس المستوى.</li>
+      <li><b>كل سؤال معاه صفحة الكتاب</b> — مفيش سؤال مالوش أصل في صفحة من الدرس.</li>
+      <li><b>أبيض وأسود، وخطوط تخينة</b> — بتتطبع على أي ماكينة تصوير في المدرسة وتفضل مقروءة.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap" style="margin:40px auto;padding-top:16px;border-top:1.5px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <span>مختبر العلوم · أوراق عمل علوم</span>
+  <span><a href="about.html">عن الموقع</a> · <a href="privacy.html">الخصوصية</a></span>
+</footer>
+
+<script src="assets/content.js"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var list = document.getElementById('lesson-list');
+  var lessons = CONTENT.lessons;
+  list.innerHTML = lessons.map(function (L) {
+    var live = L.status === 'live';
+    var right = live
+      ? '<a class="btn sm" href="lesson.html?l=' + L.id + '">افتح المولّد</a>'
+      : '<span class="chip review">الدرس ده لسه بيتُراجع</span>';
+    return '<li><div><div class="t">' + L.num + ' — ' + L.title + '</div>' +
+      '<div class="m">' + L.chapter + ' · صفحة ' + L.bookPages.join('، ') + ' · ' + L.items.length + ' سؤال جاهز</div></div>' +
+      '<div>' + right + '</div></li>';
+  }).join('');
+
+  // live sample sheet, scaled to fit its card
+  var sample = document.getElementById('sample');
+  var L = lessons[0];
+  sample.innerHTML = U.render({ lesson: L.id, type: 'ws', n: 6, level: 2, seed: 20261216, header: true, key: false });
+  function fit() {
+    var box = sample.parentElement.clientWidth;
+    var sheetW = sample.querySelector('.sheet').offsetWidth || 794;
+    var z = Math.min(1, (box - 8) / sheetW);
+    sample.style.zoom = z;
+    sample.parentElement.style.height = (sample.scrollHeight * z + 8) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
