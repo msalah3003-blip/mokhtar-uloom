@@ -6,7 +6,7 @@
 <title>مختبر العلوم — أوراق عمل ومطويات علوم للصف الرابع</title>
 <meta name="description" content="ورقة عمل جديدة كل مرة بمفتاح إجابة، ومطوية، وبوستر، لدروس العلوم من كتاب الوزارة المصري — تطبعها في ثواني، ">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/style.css?v=d1b0e09675">
+<link rel="stylesheet" href="assets/style.css?v=f7b818ff59">
 </head>
 <body>
 
@@ -64,9 +64,9 @@
   <span><a href="about.html">عن الموقع</a> · <a href="privacy.html">الخصوصية</a></span>
 </footer>
 
-<script src="assets/content.js?v=d1b0e09675"></script>
-<script src="assets/qrcode.js?v=d1b0e09675"></script>
-<script src="assets/app.js?v=d1b0e09675"></script>
+<script src="assets/content.js?v=f7b818ff59"></script>
+<script src="assets/qrcode.js?v=f7b818ff59"></script>
+<script src="assets/app.js?v=f7b818ff59"></script>
 <script>
 (function () {
   var list = document.getElementById('lesson-list');
@@ -76,7 +76,7 @@
     var right = live
       ? '<a class="btn sm" href="lesson.html?l=' + L.id + '">افتح المولّد</a>'
       : '<span class="chip review">الدرس ده لسه بيتُراجع</span>';
-    return '<li><div><div class="t">' + L.num + ' — ' + L.title + '</div>' +
+    return '<li><div><div class="t">' + (function(n){var O={'١':'الأول','٢':'الثاني','٣':'الثالث','٤':'الرابع','٥':'الخامس','٦':'السادس','٧':'السابع','٨':'الثامن','٩':'التاسع'},m=String(n||'').split('-');return (m.length===2&&O[m[0]]&&O[m[1]])?('الدرس '+O[m[0]]+' من الفصل '+O[m[1]]):String(n||'');})(L.num) + ' — ' + L.title + '</div>' +
       '<div class="m">' + L.chapter + ' · صفحة ' + L.bookPages.join('، ') + ' · ' + L.items.length + ' سؤال جاهز</div></div>' +
       '<div>' + right + '</div></li>';
   }).join('');
