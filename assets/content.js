@@ -390,7 +390,7 @@ window.CONTENT = {
       num: '٢-٢',
       title: 'الشرنقة والحشرات البالغة',
       bookPages: [29], pdfPages: [30],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'تنمو الفراشات وفق هذا الترتيب: بيضة، ثم يرقة، ثم شرنقة، ثم حشرة بالغة.', page: 29 },
@@ -453,7 +453,7 @@ window.CONTENT = {
       num: '٣-٢',
       title: 'تركيب جسم الحشرات البالغة',
       bookPages: [33], pdfPages: [34],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'يتكوّن جسم الفراشة البالغة من ثلاثة أجزاء: الرأس، والصدر، والبطن.', page: 33 },

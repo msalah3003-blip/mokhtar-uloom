@@ -128,7 +128,7 @@
     h += '<div class="sh-title">' +
       '<span class="sh-type">' + TYPES[type].name + '</span>' +
       '<h1>' + esc(lesson.title) + '</h1>' +
-      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + esc(lesson.num) + ' · صفحة ' + lesson.bookPages.join('، ') + ' من كتاب الوزارة</div>' +
+      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + numSpan(lesson.num) + ' · صفحة ' + lesson.bookPages.join('، ') + ' من كتاب الوزارة</div>' +
       '</div>';
     if (TYPES[type].instruction) h += '<p class="sh-instr">' + TYPES[type].instruction + '</p>';
     return h;
@@ -139,7 +139,7 @@
     return '<div class="sh-foot">' +
       (qr ? '<div class="sh-qr">' + qr + '<span>فيديو الشرح</span></div>' : '') +
       '<div class="sh-foot-txt">' +
-      '<b>مختبر العلوم</b> · ' + esc(lesson.num) + ' ' + esc(lesson.title) + '<br>' +
+      '<b>مختبر العلوم</b> · ' + numSpan(lesson.num) + ' ' + esc(lesson.title) + '<br>' +
       'ورقة ' + sheetCode(lesson, type, seed) + ' · إصدار المحتوى ' + window.CONTENT.meta.contentVersion + '<br>' +
       'المصدر: ' + esc(window.CONTENT.meta.book) + ' — صفحة ' + lesson.bookPages.join('، ') +
       '</div></div>';
@@ -173,10 +173,15 @@
     return out;
   }
 
+  // A lesson number like ٣-٢ is two Arabic-Indic digits around a neutral hyphen; in RTL
+  // text the bidi algorithm can flip them and print ٢-٣. bdi with dir=ltr pins the order.
+  function numSpan(n) {
+    return '<bdi dir="ltr">' + esc(n) + '</bdi>';
+  }
   function renderKey(lesson, opts, items, seed) {
     var out = '<article class="sheet sheet-key" data-testid="key-sheet" data-type="key">';
     out += '<div class="sh-title"><span class="sh-type">مفتاح الإجابة</span><h1>' + esc(lesson.title) + '</h1>' +
-      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + esc(lesson.num) + '</div></div>';
+      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + numSpan(lesson.num) + '</div></div>';
     out += '<table class="sh-keytable"><thead><tr><th>السؤال</th><th>الإجابة</th><th>ما ينبغي أن يعرفه التلميذ</th><th>صفحة الكتاب</th></tr></thead><tbody>';
     items.forEach(function (item, i) {
       var it = item.ref;
@@ -220,7 +225,7 @@
     var out = '<article class="sheet sheet-poster" data-testid="sheet" data-type="poster">';
     out += '<div class="sh-poster-head"><span class="sh-type">بوستر الدرس</span>' +
       '<h1>' + esc(lesson.title) + '</h1>' +
-      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + esc(lesson.num) + '</div></div>';
+      '<div class="sh-sub">' + esc(lesson.chapter) + ' · الدرس ' + numSpan(lesson.num) + '</div></div>';
     out += '<ul class="sh-facts">';
     facts.forEach(function (f) { out += '<li>' + esc(f.t) + '</li>'; });
     out += '</ul>';
