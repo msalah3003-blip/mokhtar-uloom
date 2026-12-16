@@ -147,7 +147,7 @@ window.CONTENT = {
       num: '١-٣',
       title: 'ألوان وأشكال الكائنات الحية',
       bookPages: [13], pdfPages: [14],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'التصنيف هو جمع الكائنات الحية التي لها صفات متشابهة في مجموعات.', page: 13 },
@@ -265,7 +265,7 @@ window.CONTENT = {
       num: '١-٥',
       title: 'الكائنات الحية الصحراوية',
       bookPages: [21], pdfPages: [22],
-      status: 'review',
+      status: 'live',
       filmUrl: '',
       facts: [
         { t: 'في صحاري مصر، تمتلك الكائنات الحية خصائص جسمية وطرق معيشة تساعدها على التكيّف مع البيئة القاسية.', page: 21 },
