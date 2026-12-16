@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن الموقع — مختبر العلوم</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">مختبر العلوم<span>.</span></a>
+  <nav><a href="index.html">الدروس</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a></nav>
+</div></header>
+
+<main class="wrap narrow">
+
+  <section class="hero">
+    <p class="eyebrow">عن الموقع</p>
+    <h1>أوراق بتتولد من صفحة كتاب، مش من الذاكرة</h1>
+    <p class="lede">كل حقيقة في كل ورقة ليها صفحة في كتاب الوزارة. وكل سؤال مكتوب جنبه السطر اللي لازم التلميذ يعرفه عشان يجاوبه، ولو السطر ده مش في صفحات الدرس، السؤال بيتشال.</p>
+  </section>
+
+  <h2>المصدر</h2>
+  <p id="book-line" class="small"></p>
+  <table class="sh-keytable" style="font-size:14px" id="source-table">
+    <thead><tr><th>الدرس</th><th>صفحة الكتاب</th><th>صفحة الملف</th><th>حقائق</th><th>أسئلة</th><th>الحالة</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="small">الكتاب متاح للتحميل من وزارة التربية والتعليم، والصفحات المذكورة هي أرقام الصفحات المطبوعة في أسفل كل صفحة. مفيش نص ولا شكل من الكتاب بيتنسخ هنا: الحقائق مكتوبة بصيغة تانية، والأسئلة أصلية، والكتاب مذكور كمرجع.</p>
+
+  <h2>إزاي بنضمن إن الإجابة صح</h2>
+  <ol>
+    <li><b>بوابة المصدر:</b> الدرس ما يتعملش غير لو صفحاته من الكتاب مقروءة ومذكورة.</li>
+    <li><b>مفيش كتابة حرة في المتصفح:</b> المولّد بيلفّ حوالين حقائق وأسئلة متحقق منها، مش بيكتب محتوى من عنده.</li>
+    <li><b>السؤال والإجابة من نفس البيانات:</b> الإجابة الصح خانة في بيانات السؤال نفسه، فمستحيل تطلع ورقة ومفتاحها بيخالفها.</li>
+    <li><b>الاختيارات الغلط من نفس الدرس:</b> مفيش اختيار غلط من تأليف بره المنهج.</li>
+    <li><b>فحوصات آلية:</b> إجابة واحدة صح لكل سؤال، مفيش اختيارات مكررة، كل صفحة مذكورة جوه صفحات الدرس، وكل سؤال معاه «اللي لازم يعرفه التلميذ».</li>
+    <li><b>مراجعة بشرية:</b> قبل ما درس يتفتح، كل ورقة بتتقارن بصفحة الكتاب سطر بسطر. لحد ما المراجعة تتسجل، الدرس بيفضل «تحت المراجعة».</li>
+  </ol>
+
+  <h2>اللي بيتخزن فين</h2>
+  <ul>
+    <li>مفيش سيرفر ومفيش قاعدة بيانات: محتوى الدروس ملف جوه الموقع، والمولّد بيشتغل في متصفحك.</li>
+    <li>اختياراتك (الدرس، النوع، عدد الأسئلة، المستوى) بتتخزن في عنوان الصفحة بس، عشان تقدر تحفظ رابط الورقة أو تبعته.</li>
+    <li>مفيش حسابات، مفيش تتبع، مفيش رفع، ومفيش كوكيز.</li>
+  </ul>
+
+  <h2>حدود لازم تتقال</h2>
+  <p class="small">الموقع أداة تدريب، مش بديل عن كتاب الوزارة ولا عن المعلم. الأوراق بتغطي اللي في صفحات الدرس بس، ولو المنهج اتعدّل في سنة تانية، الإصدار ده بيبقى قديم ولازم يتراجع. الإصدار الحالي: <span id="ver"></span>.</p>
+
+</main>
+
+<footer class="wrap" style="margin:40px auto;padding-top:16px;border-top:1.5px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <span>مختبر العلوم · أوراق عمل علوم</span>
+  <span><a href="index.html">الدروس</a> · <a href="privacy.html">الخصوصية</a></span>
+</footer>
+
+<script src="assets/content.js"></script>
+<script>
+document.getElementById('book-line').textContent = CONTENT.meta.book + ' — ' + CONTENT.meta.publisher;
+document.getElementById('ver').textContent = CONTENT.meta.contentVersion;
+document.querySelector('#source-table tbody').innerHTML = CONTENT.lessons.map(function (L) {
+  return '<tr><td>' + L.num + ' ' + L.title + '</td><td>' + L.bookPages.join('، ') + '</td><td>' + L.pdfPages.join('، ') +
+    '</td><td>' + L.facts.length + '</td><td>' + L.items.length + '</td><td>' +
+    (L.status === 'live' ? 'متاح' : 'تحت المراجعة') + '</td></tr>';
+}).join('');
+</script>
+</body>
+</html>
