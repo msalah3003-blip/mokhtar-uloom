@@ -56,11 +56,20 @@ p{margin:0 0 1em}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
 
 /* ask */
-.ask{margin:20px 0;padding:14px 16px;border:1.5px dashed var(--line);border-radius:14px;background:#fffdf6;
-  display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ask p{margin:0;font-size:15px;color:var(--soft);max-width:46ch;line-height:1.6}
-.ask .btn{background:var(--accent);border-color:var(--accent)}
-.ask .btn:hover{background:#194f4b}
+/* The subscribe ask: one line of reason, one big high-contrast button. It asks and
+   never blocks; it is hidden in print, and it never sits between the controls and
+   the sheet. */
+.ask{margin:22px 0;padding:20px 22px;border:0;border-radius:16px;background:var(--accent);
+  display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:0 6px 20px rgba(31,95,91,.18)}
+.ask p{margin:0;font-size:17px;font-weight:600;color:#fff;max-width:44ch;line-height:1.65}
+.ask .btn{background:#fff;border-color:#fff;color:var(--accent);font-size:18px;font-weight:800;
+  min-height:56px;padding:0 28px;letter-spacing:0}
+.ask .btn:hover{background:#f1eee6;color:var(--accent)}
+.ask-hero{margin:26px 0 30px;padding:26px 28px;gap:22px}
+.ask-hero p{font-size:19px;max-width:40ch}
+.ask-hero .btn{min-height:64px;font-size:20px;padding:0 34px}
+@media (max-width:640px){ .ask{padding:16px} .ask .btn{width:100%;justify-content:center} }
 
 /* cards */
 .cards{display:grid;gap:14px;margin:22px 0}
