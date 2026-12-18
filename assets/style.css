@@ -187,3 +187,8 @@ select{min-height:46px;padding:0 12px;border-radius:11px;border:1.5px solid var(
   .sheet{width:auto;min-height:0;margin:0;border:0;box-shadow:none;padding:10mm}
   .sh-foot{margin-top:auto}
 }
+
+/* ad slots */
+.ad-slot{display:block;margin:26px 0;min-height:0}
+.ad-slot-footer{display:none}
+@media (min-width:900px){.ad-slot-footer{display:block;margin:22px 0 0}}
