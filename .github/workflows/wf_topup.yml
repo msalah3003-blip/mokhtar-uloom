@@ -1,0 +1,102 @@
+name: ads top-up to 3/4/3
+
+# main order 26 Dec 13:21: bring every content page to the reference block
+# (3 atOptions + 4 nap5k + 3 bauval), copied from tarikh-jughrafia/cities-on-water.html live.
+# Only pages below the reference are touched; then this workflow removes itself.
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_topup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ads-topup
+  cancel-in-progress: false
+
+jobs:
+  topup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Top up the ad block
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, collections
+
+          DIRS = None
+
+          KEY_A = '8ea432186d9eb9fa57b73ae557cb0fe2'
+          KEY_B = '8447dd9fe112fc63f9d6cfebd56a6566'
+          ZONES = ['12515460', '12515464', '12515465', '12515466']
+
+          def slot(key, h, w):
+              cls = 'a' if key == KEY_A else 'b'
+              return ('<div class="ad-slot %s" data-ad-slot="%s" style="margin:18px 0;text-align:center;'
+                      'overflow:hidden;min-height:%dpx"><script>atOptions = { \'key\' : \'%s\', '
+                      '\'format\' : \'iframe\', \'height\' : %d, \'width\' : %d, \'params\' : {} };</script>'
+                      '<script data-cfasync="false" src="https://bauval.org/22/%s"></script></div>'
+                      % (cls, cls, h, key, h, w, key))
+
+          def zone_script(z):
+              return ("<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})"
+                      "([document.documentElement, document.body].filter(Boolean).pop()"
+                      ".appendChild(document.createElement('script')))</script>" % z)
+
+          root = pathlib.Path('.')
+          changed = skipped = untouched = 0
+          for f in sorted(root.rglob('*.html')):
+              if '.git' in f.parts:
+                  continue
+              if DIRS and not any(f.as_posix().startswith(d + '/') for d in DIRS):
+                  continue
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              have_a = s.count(KEY_A)
+              have_b = s.count(KEY_B)
+              have_at = s.count('atOptions')
+              have_zones = set(re.findall(r"zone='(\d+)'", s))
+              if have_at >= 3 and len(have_zones) >= 4:
+                  untouched += 1
+                  continue
+              add = ''
+              for i in range(max(0, 2 - have_a)):
+                  add += slot(KEY_A, 90, 728)
+              for i in range(max(0, 1 - have_b)):
+                  add += slot(KEY_B, 250, 300)
+              for z in ZONES:
+                  if z not in have_zones:
+                      add += zone_script(z)
+              if not add:
+                  untouched += 1
+                  continue
+              i = s.rfind('</body>')
+              if i == -1:
+                  f.write_text(s.rstrip('\n') + '\n' + add + '\n', encoding='utf-8', errors='surrogateescape')
+              else:
+                  f.write_text(s[:i] + add + s[i:], encoding='utf-8', errors='surrogateescape')
+              changed += 1
+          print('changed: %d  already_ok: %d' % (changed, untouched))
+          PY
+
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/wf_topup.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          echo "html files in this commit: $(git diff --cached --name-only | grep -c '\.html$' || true)"
+          git config user.name "ads topup"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "ads: top up to 3 atOptions + 4 nap5k + 3 bauval (main order 26 Dec 13:21)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
